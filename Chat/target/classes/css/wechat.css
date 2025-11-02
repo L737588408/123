@@ -1,0 +1,72 @@
+/* 主界面标题栏 */
+.title-bar {
+    -fx-background-color: #2c3e50;
+    -fx-padding: 10px;
+    -fx-spacing: 10px;
+}
+.title-text {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+.search-box {
+    -fx-background-radius: 15px;
+    -fx-padding: 5px 10px;
+    -fx-pref-width: 200px;
+}
+
+/* 联系人列表 */
+.contact-list {
+    -fx-background-color: #ecf0f1;
+    -fx-pref-width: 250px;
+}
+.contact-list .list-cell {
+    -fx-padding: 10px;
+    -fx-border-width: 0 0 1px 0;
+    -fx-border-color: #bdc3c7;
+}
+.contact-list .list-cell:selected {
+    -fx-background-color: #bdc3c7;
+}
+
+/* 聊天消息区域 */
+.chat-messages {
+    -fx-background-color: #f5f5f5;
+    -fx-padding: 10px;
+    -fx-spacing: 10px;
+}
+.my-message {
+    -fx-alignment: center-right;
+}
+.my-message .bubble {
+    -fx-background-color: #95ec69;
+    -fx-padding: 8px 12px;
+    -fx-background-radius: 18px 18px 4px 18px;
+}
+.other-message {
+    -fx-alignment: center-left;
+}
+.other-message .bubble {
+    -fx-background-color: white;
+    -fx-padding: 8px 12px;
+    -fx-background-radius: 18px 18px 18px 4px;
+}
+
+/* 输入区 */
+.input-area {
+    -fx-padding: 10px;
+    -fx-background-color: #ecf0f1;
+    -fx-spacing: 10px;
+}
+.message-input {
+    -fx-pref-height: 40px;
+    -fx-background-radius: 20px;
+    -fx-padding: 0 15px;
+}
+.send-btn {
+    -fx-background-color: #2ecc71;
+    -fx-text-fill: white;
+    -fx-pref-width: 80px;
+    -fx-pref-height: 40px;
+    -fx-background-radius: 20px;
+}

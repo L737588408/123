@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.chat.gui.controller.PrivateChatController">
+    <top>
+        <Label fx:id="titleLabel" text="私聊" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 10;">
+            <BorderPane.margin>
+                <Insets left="10"/>
+            </BorderPane.margin>
+        </Label>
+    </top>
+    <center>
+        <ScrollPane fx:id="scrollPane" fitToWidth="true" style="-fx-background-color: #f0f0f0;">
+            <VBox fx:id="messageContainer"/>
+        </ScrollPane>
+    </center>
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 10; -fx-background-color: #e0e0e0;">
+            <TextField fx:id="inputField" promptText="输入私聊消息..." HBox.hgrow="ALWAYS"/>
+            <Button fx:id="sendBtn" text="发送" onAction="#onSendClick"/>
+        </HBox>
+    </bottom>
+</BorderPane>

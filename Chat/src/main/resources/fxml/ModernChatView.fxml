@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.chat.gui.controller.ModernChatController">
+
+    <left>
+        <VBox prefWidth="200.0" spacing="10" style="-fx-background-color: #f4f4f4; -fx-padding: 10;">
+            <children>
+                <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="在线用户" />
+                <ListView fx:id="onlineUsersList" VBox.vgrow="ALWAYS" />
+            </children>
+        </VBox>
+    </left>
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-background-color: #2c3e50; -fx-padding: 10;">
+            <children>
+                <Label fx:id="titleLabel" style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;" text="聊天室" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="statusLabel" style="-fx-text-fill: #1aff1a;" text="在线" />
+            </children>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox>
+            <children>
+                <ScrollPane fx:id="scrollPane" fitToWidth="true" style="-fx-background-color: #f5f5f5;" VBox.vgrow="ALWAYS">
+                    <content>
+                        <VBox fx:id="messageContainer" style="-fx-padding: 10px;" />
+                    </content>
+                </ScrollPane>
+
+                <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 10; -fx-background-color: #e0e0e0;">
+                    <children>
+                        <TextField fx:id="inputField" onAction="#onSendClick" promptText="输入群聊消息..." HBox.hgrow="ALWAYS" />
+                        <Button fx:id="sendBtn" onAction="#onSendClick" text="发送" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </center>
+
+</BorderPane>

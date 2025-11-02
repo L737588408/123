@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.chat.gui.controller.FriendManagementController"
+            prefWidth="800" prefHeight="600">
+
+    <top>
+        <VBox spacing="10" style="-fx-background-color: #2c3e50; -fx-padding: 15;">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="好友管理" style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="添加好友" onAction="#handleAddFriend" style="-fx-background-color: #07c160; -fx-text-fill: white; -fx-padding: 8 20;"/>
+                <Button text="刷新列表" onAction="#handleRefresh" style="-fx-background-color: #4a90e2; -fx-text-fill: white; -fx-padding: 8 20;"/>
+            </HBox>
+
+            <!-- 搜索框 -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" promptText="搜索好友..." prefWidth="300" style="-fx-background-radius: 20; -fx-padding: 5 15;"/>
+                <Button text="搜索" onAction="#handleSearch" style="-fx-background-color: #4a90e2; -fx-text-fill: white;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.3">
+
+            <!-- 左侧：在线用户列表 -->
+            <VBox spacing="10" style="-fx-padding: 10; -fx-background-color: #f5f5f5;">
+                <Label text="在线用户" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                <ListView fx:id="onlineUsersList" VBox.vgrow="ALWAYS">
+                    <placeholder>
+                        <Label text="暂无在线用户"/>
+                    </placeholder>
+                </ListView>
+            </VBox>
+
+            <!-- 右侧：好友列表 -->
+            <VBox spacing="10" style="-fx-padding: 10; -fx-background-color: white;">
+                <Label text="我的好友" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+
+                <ListView fx:id="friendsList" VBox.vgrow="ALWAYS">
+                    <placeholder>
+                        <VBox alignment="CENTER" spacing="10">
+                            <Label text="😢" style="-fx-font-size: 48px;"/>
+                            <Label text="还没有好友，快去添加吧！" style="-fx-text-fill: #999;"/>
+                        </VBox>
+                    </placeholder>
+                </ListView>
+
+                <!-- 好友操作按钮 -->
+                <HBox spacing="10" alignment="CENTER">
+                    <Button text="查看信息" onAction="#handleViewProfile" prefWidth="100"/>
+                    <Button text="设置备注" onAction="#handleSetRemark" prefWidth="100"/>
+                    <Button text="发起私聊" onAction="#handleStartChat" prefWidth="100" style="-fx-background-color: #07c160; -fx-text-fill: white;"/>
+                    <Button text="删除好友" onAction="#handleDeleteFriend" prefWidth="100" style="-fx-background-color: #fa5151; -fx-text-fill: white;"/>
+                </HBox>
+            </VBox>
+
+        </SplitPane>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 10;">
+            <Label fx:id="statusLabel" text="就绪" style="-fx-text-fill: #666;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="friendCountLabel" text="好友数量：0" style="-fx-text-fill: #666;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

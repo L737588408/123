@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<VBox xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.chat.gui.controller.LoginController"
+      alignment="CENTER" spacing="20" style="-fx-background-color: #f0f2f5;">
+    <padding>
+        <Insets top="40" right="40" bottom="40" left="40"/>
+    </padding>
+    <Label text="局域网聊天室" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #1877f2;">
+        <font>
+            <Font name="Microsoft YaHei" size="32"/>
+        </font>
+    </Label>
+    <VBox spacing="15" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10;">
+        <TextField fx:id="usernameField" promptText="用户名" prefHeight="40"/>
+        <PasswordField fx:id="passwordField" promptText="密码" prefHeight="40"/>
+    </VBox>
+    <HBox spacing="15" alignment="CENTER">
+        <Button fx:id="loginBtn" text="登 录" onAction="#handleLogin" prefWidth="120" prefHeight="40" style="-fx-background-color: #1877f2; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;"/>
+        <Button fx:id="registerBtn" text="注 册" onAction="#handleRegister" prefWidth="120" prefHeight="40" style="-fx-background-color: #42b72a; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;"/>
+    </HBox>
+    <Label fx:id="statusLabel" text="请输入用户名和密码" style="-fx-text-fill: #fa383e;"/>
+    <ProgressBar fx:id="progressBar" prefWidth="200" visible="false"/>
+</VBox>

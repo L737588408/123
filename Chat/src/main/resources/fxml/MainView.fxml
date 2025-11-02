@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.chat.gui.controller.MainController"
+            style="-fx-padding: 10px;">
+
+    <center>
+        <TextArea fx:id="chatArea" editable="false" wrapText="true"/>
+    </center>
+
+    <bottom>
+        <BorderPane style="-fx-padding: 10px 0 0 0;">
+            <center>
+                <!-- 确保fx:id是inputField，与控制器对应 -->
+                <TextField fx:id="inputField" promptText="输入消息..." prefHeight="30"/>
+            </center>
+            <right>
+                <Button fx:id="sendBtn" text="发送" onAction="#onSendClick" prefHeight="30" prefWidth="80"/>
+            </right>
+        </BorderPane>
+    </bottom>
+</BorderPane>

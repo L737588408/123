@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.chat.gui.controller.ProfileEditController"
+            style="-fx-background-color: #f0f2f5;">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-background-color: #2c3e50; -fx-padding: 15;">
+            <Label text="个人信息" style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="保存" onAction="#handleSave" style="-fx-background-color: #07c160; -fx-text-fill: white; -fx-padding: 8 20; -fx-background-radius: 5;"/>
+            <Button text="取消" onAction="#handleCancel" style="-fx-background-color: #fa5151; -fx-text-fill: white; -fx-padding: 8 20; -fx-background-radius: 5;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <VBox spacing="20" style="-fx-padding: 30;">
+
+                <!-- 头像区域 -->
+                <VBox alignment="CENTER" spacing="10" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10;">
+                    <Label fx:id="avatarLabel" text="😊" style="-fx-font-size: 80px; -fx-border-color: #ddd; -fx-border-width: 2; -fx-border-radius: 50; -fx-background-radius: 50; -fx-padding: 20;"/>
+                    <Button text="更换头像" onAction="#handleChangeAvatar" style="-fx-background-color: #4a90e2; -fx-text-fill: white;"/>
+                </VBox>
+
+                <!-- 基本信息 -->
+                <VBox spacing="15" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10;">
+                    <Label text="基本信息" style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="用户名：" prefWidth="100" style="-fx-text-fill: #666;"/>
+                        <Label fx:id="usernameLabel" text="---" style="-fx-font-weight: bold;"/>
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="昵　称：" prefWidth="100" style="-fx-text-fill: #666;"/>
+                        <TextField fx:id="nicknameField" promptText="请输入昵称" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="性　别：" prefWidth="100" style="-fx-text-fill: #666;"/>
+                        <ComboBox fx:id="genderCombo" prefWidth="200">
+                            <items>
+                                <javafx.collections.FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="保密"/>
+                                    <String fx:value="男"/>
+                                    <String fx:value="女"/>
+                                </javafx.collections.FXCollections>
+                            </items>
+                        </ComboBox>
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="生　日：" prefWidth="100" style="-fx-text-fill: #666;"/>
+                        <TextField fx:id="birthdayField" promptText="例如：1990-01-01" prefWidth="200"/>
+                    </HBox>
+                </VBox>
+
+                <!-- 联系方式 -->
+                <VBox spacing="15" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10;">
+                    <Label text="联系方式" style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="邮　箱：" prefWidth="100" style="-fx-text-fill: #666;"/>
+                        <TextField fx:id="emailField" promptText="请输入邮箱" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="手　机：" prefWidth="100" style="-fx-text-fill: #666;"/>
+                        <TextField fx:id="phoneField" promptText="请输入手机号" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </VBox>
+
+                <!-- 个性签名 -->
+                <VBox spacing="15" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10;">
+                    <Label text="个性签名" style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+                    <TextArea fx:id="signatureArea" promptText="写点什么吧..." prefRowCount="3" wrapText="true"/>
+                </VBox>
+
+                <!-- 状态标签 -->
+                <Label fx:id="statusLabel" text="" style="-fx-text-fill: #07c160; -fx-font-weight: bold;"/>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
